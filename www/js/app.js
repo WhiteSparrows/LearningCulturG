@@ -271,7 +271,7 @@ function explanation(card) {
   return [
     h('p', { class: 'answer' }, card.a),
     card.description && h('p', { class: 'description' }, capitalize(card.description)),
-    card.image && h('img', { class: 'card-image', src: card.image, alt: '', loading: 'lazy', onerror: (e) => e.target.remove() }),
+    card.image && cardImage(card.image),
     card.x && h('p', { class: 'explain' }, card.x),
     deepButton(card),
     h('div', { class: 'card-links' },
@@ -279,6 +279,11 @@ function explanation(card) {
       h('button', { onclick: () => flagCard(card) }, 'Signaler une erreur'),
     ),
   ];
+}
+
+// Hors connexion, une image qui ne charge pas disparaît au lieu de laisser un cadre vide.
+function cardImage(src) {
+  return h('img', { class: 'card-image', src, alt: '', loading: 'lazy', onerror: (e) => e.target.remove() });
 }
 
 function deepButton(card) {
@@ -341,6 +346,7 @@ function stepQcm({ card, first }) {
     }, choice);
   });
   const body = [h('p', { class: 'card-kind' }, 'Te souviens-tu ?'), questionNode(card), h('div', { class: 'choices' }, buttons)];
+  if (answered && card.image) body.push(cardImage(card.image));
   if (answered && card.x) body.push(h('p', { class: 'explain' }, card.x));
   if (answered) body.push(deepButton(card));
   return {
@@ -637,6 +643,7 @@ function readingFact(card) {
   return [
     h('p', { class: 'reading-context' }, card.q),
     h('h1', { class: 'reading-title' }, card.a),
+    card.image && cardImage(card.image),
     h('p', { class: 'explain' }, card.x),
   ];
 }

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DECK } from '../www/js/deck.js';
+import IMAGES from '../www/data/images.js';
 import { DOMAINS } from '../www/js/domains.js';
 import { defaultData, exportData, importData } from '../www/js/store.js';
 
@@ -14,6 +15,15 @@ test('chaque domaine a au moins 20 cartes, et tout domaine est connu', () => {
     counts[card.domain] = (counts[card.domain] ?? 0) + 1;
   }
   for (const domain of DOMAINS) assert.ok(counts[domain.id] >= 20, `${domain.id}: ${counts[domain.id]}`);
+});
+
+test('les images pointent vers Wikimedia et correspondent à des cartes existantes', () => {
+  const topics = new Set(DECK.map((c) => c.topic));
+  for (const [topic, url] of Object.entries(IMAGES)) {
+    assert.ok(topics.has(topic), `Image sans carte : ${topic}`);
+    assert.match(url, /^https:\/\/(upload|thumb)\.wikimedia\.org\//, topic);
+  }
+  assert.ok(DECK.filter((c) => c.image).length > DECK.length * 0.8, 'La plupart des cartes ont une image');
 });
 
 test('les identifiants et les questions sont uniques', () => {

@@ -5,6 +5,8 @@ import lettres from '../data/lettres.js';
 import arts from '../data/arts.js';
 import sciences from '../data/sciences.js';
 import societe from '../data/societe.js';
+import complements from '../data/complements.js';
+import IMAGES from '../data/images.js';
 
 function hash(text) {
   let h = 5381;
@@ -12,10 +14,10 @@ function hash(text) {
   return h.toString(36);
 }
 
-const packs = [histoire, lettres, arts, sciences, societe];
+const packs = [histoire, lettres, arts, sciences, societe, complements];
 
 export const DECK = packs.flatMap((pack) =>
   Object.entries(pack).flatMap(([domain, rows]) =>
-    rows.map(([q, a, wrong, x, topic]) => ({ id: `${domain}-${hash(q)}`, domain, q, a, wrong, x, topic }))
+    rows.map(([q, a, wrong, x, topic]) => ({ id: `${domain}-${hash(q)}`, domain, q, a, wrong, x, topic, image: IMAGES[topic] ?? '' }))
   )
 );

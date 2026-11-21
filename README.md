@@ -28,7 +28,7 @@ Quand une carte en dit trop peu, le bouton « Approfondir » ouvre l'article Wik
 
 ## D'où vient le contenu
 
-- **531 cartes rédigées** sur 25 domaines, utilisables hors connexion : histoire, géographie, cultures du monde, littérature, philosophie, peinture, architecture, musique, cinéma, mythes et religions, physique, médecine, espace, maths, climat, animaux et plantes, inventions, économie, politique, psychologie, langue, sport, gastronomie, pop culture.
+- **731 cartes rédigées** sur 25 domaines, utilisables hors connexion, et illustrées par l'image de leur article Wikipédia une fois la réponse connue (les images demandent une connexion) : histoire, géographie, cultures du monde, littérature, philosophie, peinture, architecture, musique, cinéma, mythes et religions, physique, médecine, espace, maths, climat, animaux et plantes, inventions, économie, politique, psychologie, langue, sport, gastronomie, pop culture.
 - **Wikipédia en français**, sans fin : les articles que les projets Wikipédia classent d'importance « maximum » ou « élevée » (plusieurs dizaines de milliers) deviennent des devinettes, le résumé de l'article avec son sujet masqué. Tu gardes ce qui t'intéresse et tu écartes le reste. Une réserve est téléchargée à l'avance pour les moments hors connexion.
 - **L'éphéméride de Wikipédia** : un événement du jour sur l'accueil, à ajouter à tes révisions si tu veux.
 
